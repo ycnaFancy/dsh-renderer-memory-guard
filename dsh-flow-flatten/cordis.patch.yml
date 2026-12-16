@@ -1,0 +1,14 @@
+# dsh-flow-flatten bundle patch
+#
+# `dsh.bundle.patch` layer. Installing this package appends `dsh-flow-flatten`
+# to `dsh.profile.bundles`, and profile boot merges this patch as a single
+# plugin row.
+#
+# FORMAT: the file MUST be a top-level YAML ARRAY of patch entries, exactly
+# like dsh-font-probe. A top-level mapping (`insert:` at column 0) is not a
+# patch list and is silently ignored by the profile loader - that is why
+# this plugin never entered the Loader and never reached
+# window.__DSH_BOOT__.entries.
+- insert:
+    - id: flow-flatten
+      name: dsh-flow-flatten
