@@ -39,6 +39,7 @@ dsh-renderer-memory-guard/
 │  ├─ client.js           客户端注入：滚动容器压平 + 滚动回退
 │  ├─ cordis.patch.yml    bundle patch，注册插件行
 │  ├─ package.json        声明 dsh.bundle.patch 与 dsh.client
+│  ├─ test/client.test.mjs  Cordis 生命周期与滚动回退回归测试
 │  └─ README.md
 ├─ mem-guard.mjs          注入 CDP 的内存守护进程
 └─ README.md
@@ -65,6 +66,14 @@ dsh-renderer-memory-guard/
 ```
 
 3. 重启 DSH 生效。
+
+### dsh-flow-flatten 开发测试
+
+```bash
+node --test dsh-flow-flatten/test/client.test.mjs
+```
+
+需要 Node.js 18+ 和已安装的 Cordis；默认读本机 DSH 内核，其他位置用 `DSH_CORDIS_MODULE` 指向 `@deepseek-ai/cordis/lib/index.js`。测试只替换 DOM，不加载真实 Electron 页面。
 
 ### mem-guard.mjs
 

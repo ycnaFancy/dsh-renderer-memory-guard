@@ -36,6 +36,18 @@
 - `cordis.patch.yml` bundle patch，注册插件行
 - `package.json` 声明 `dsh.bundle.patch` 与 `dsh.client`
 
+## 开发验证
+
+在仓库根目录运行：
+
+```bash
+node --test dsh-flow-flatten/test/client.test.mjs
+```
+
+测试用真实 Cordis 生命周期驱动客户端模块，只在 Node 里替身 DOM。覆盖首启、dispose 清理、同一缓存模块再次激活、激活后的 wheel / PageDown 回退，以及宿主已处理滚轮时不重复滚动。默认加载本机 DSH 内核的 `@deepseek-ai/cordis/lib/index.js`；其他安装位置用 `DSH_CORDIS_MODULE` 指向该文件。
+
+`apply` 的卸载清理会把模块闭包里的 `disposed` 置真并移除监听与样式；再次激活必须先把 `disposed` 清零，否则 Cordis 仍会调用 `apply`，但样式和按键回退全部早退。
+
 ## 卸载
 
 删 `node_modules\dsh-flow-flatten\` 目录，并摘掉 `cordis.patch.yml` 里那两行注册项。

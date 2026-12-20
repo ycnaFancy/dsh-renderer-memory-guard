@@ -1,12 +1,16 @@
 {
   "name": "dsh-flow-flatten",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Flatten the conversation scroller: stop Chromium from keeping one full-height composited layer (saves 250-950 MB in long sessions).",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "dsh": ">=0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node --test test/client.test.mjs"
   },
   "exports": {
     ".": "./index.js",

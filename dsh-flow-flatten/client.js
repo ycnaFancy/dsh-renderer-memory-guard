@@ -168,7 +168,11 @@ window.__ModuleLoader__.load({
     return {
       inject: [],
       apply(ctx) {
-        if (disposed) return
+        // A module instance can be activated again after its Cordis fiber was
+        // disposed (disable / enable, or a plugin reload that keeps the
+        // browser module cached). The cleanup below sets `disposed`; start the
+        // new activation by clearing it before ensureStyle / input binding.
+        disposed = false
 
         // 样式不依赖任何服务，立即贴。
         ensureStyle()
