@@ -53,6 +53,14 @@ dsh-renderer-memory-guard/
 - Node.js 18 及以上（dsh-flow-flatten 的 package.json 要求）。
 - mem-guard 需要 DSH 启动参数带 `--remote-debugging-port=<port>`。
 
+## 内核兼容
+
+- `dsh-flow-flatten` 1.1.0 针对 `@deepseek-ai/dsh` **0.4.0-rc.1**（Cordis 4.3.0）核对：
+  客户端模块入口 `window.__ModuleLoader__.load({ id, factory })` 与会话滚动容器选择器
+  `[data-conversation-scroll]` 在该版本仍然存在；`index.js` 仍以普通 `export function apply() {}`
+  形式加载，`ctx.effect()` 的清理语义不变。`engines.dsh` 为 `^0.4.0-rc.1`，旧内核请使用 1.0.x。
+- 回归测试可用 `DSH_CORDIS_MODULE` 指向目标版本内核的 `@deepseek-ai/cordis/lib/index.js`。
+
 ## 安装
 
 ### dsh-flow-flatten
